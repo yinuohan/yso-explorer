@@ -885,5 +885,5 @@ function refresh() {
 try { if (localStorage.getItem('yso-dark') === '1' || (localStorage.getItem('yso-dark') == null && matchMedia('(prefers-color-scheme: dark)').matches)) { document.body.classList.add('dark'); $('#darkmode').checked = true; } } catch (e) {}
 $('#darkmode').onchange = () => { document.body.classList.toggle('dark', $('#darkmode').checked);
   try { localStorage.setItem('yso-dark', $('#darkmode').checked ? '1' : '0'); } catch (e) {} refresh(); };
-$('#meta').textContent = `${ROWS.length} sources · ${regionsSorted.length} regions · built ${D.generated}`;
+$('#meta').textContent = `${ROWS.length} sources · ${regionsSorted.length} regions · built ${String(D.generated || '').slice(0, 10)}`;
 buildFilterUI(); initPlotUI(); initGallery(); initPrograms(); refresh();
