@@ -167,3 +167,9 @@ body.zoom .aux { overflow:visible; }
 
 #tab-plot.m-src .nosrc, #tab-plot:not(.m-diag) .diag-only, #tab-plot.m-diag .nodiag, #tab-plot:not(.m-src) .src-only { display:none; }
 #tab-plot.m-diag { overflow:auto; } #tab-plot.m-diag #plot { flex:none; }
+
+/* "Missing something?" notice in the header */
+.sgwrap { position:relative; } #sg { white-space:nowrap; }
+.sgbox { display:none; position:absolute; right:0; top:calc(100% + 8px); width:310px; background:var(--panel); border:1px solid var(--bd); border-radius:10px;
+  box-shadow:var(--shadow2); padding:12px 14px; font-size:12.5px; line-height:1.5; color:var(--fg); z-index:80; }
+.sgbox.on { display:block; }

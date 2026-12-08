@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YSO Disk Explorer</title>
+<meta name="description" content="Explorer of protoplanetary disks and young stellar objects in nearby star-forming regions (catalogs, ALMA/JWST archive status, images from the cited papers). This is an incomplete, actively curated compilation, not a complete census of resolved protoplanetary disks or of the literature: a disk, image or measurement missing here may still exist.">
 <link rel="stylesheet" href="style.css">
 <script src="plotly.min.js"></script>
 <script src="data.js"></script>
@@ -29,6 +30,9 @@ if (location.protocol.indexOf('http') === 0 && !/^(localhost|127[.])/.test(locat
     <button data-tab="table">Table</button>
   </nav>
   <div class="sp"></div>
+  <div class="sgwrap"><button class="btn" id="sg" aria-expanded="false">Missing something?</button>
+    <div id="sgbox" class="sgbox" role="dialog"><b>This compilation is incomplete.</b> References and images are still being added, so some disks, papers or images may be missing.
+    To suggest a paper or image, or to report an error, please contact <b>yinuo [at] caltech.edu</b>.</div></div>
   <label class="switch" title="dark mode"><input type="checkbox" id="darkmode"> dark</label>
 </header>
 <div id="wrap">
@@ -55,6 +59,7 @@ if (location.protocol.indexOf('http') === 0 && !/^(localhost|127[.])/.test(locat
       <label class="switch"><input type="checkbox" id="f-sphere"> SPHERE</label>
     </details>
     <button id="export" class="btn">Download selection (CSV)</button>
+    <p class="ack"><b>Incomplete compilation:</b> This is an incomplete, actively curated compilation, not a complete census of resolved protoplanetary disks or of the literature: a disk, image or measurement missing here may still exist.</p>
     <p class="ack">Built with the help of Claude (Anthropic). Inspired by the
       <a href="https://www.circumstellardisks.org/" target="_blank" rel="noopener">Catalog of Circumstellar Disks</a>
       maintained by Karl Stapelfeldt. Images are from the cited papers; data from VizieR and the ALMA, MAST and ESO archives.

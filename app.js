@@ -883,6 +883,8 @@ function refresh() {
   if (typeof Plotly !== 'undefined' && state.tab === 'programs') renderPrograms(sel);
 }
 try { if (localStorage.getItem('yso-dark') === '1' || (localStorage.getItem('yso-dark') == null && matchMedia('(prefers-color-scheme: dark)').matches)) { document.body.classList.add('dark'); $('#darkmode').checked = true; } } catch (e) {}
+$('#sg').onclick = e => { e.stopPropagation(); $('#sg').setAttribute('aria-expanded', $('#sgbox').classList.toggle('on')); };
+document.addEventListener('click', e => { if (!e.target.closest('.sgwrap')) $('#sgbox').classList.remove('on'); });
 $('#darkmode').onchange = () => { document.body.classList.toggle('dark', $('#darkmode').checked);
   try { localStorage.setItem('yso-dark', $('#darkmode').checked ? '1' : '0'); } catch (e) {} refresh(); };
 $('#meta').textContent = `${ROWS.length} sources · ${regionsSorted.length} regions · built ${String(D.generated || '').slice(0, 10)}`;
